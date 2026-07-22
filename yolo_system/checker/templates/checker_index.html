@@ -294,7 +294,10 @@
     const selectedProjectName = document.getElementById('selectedProjectName');
     const trainingInfo = document.getElementById('trainingInfo');
     const projectSelectBtn = document.getElementById('projectSelectBtn');
-    
+    const initialModelLoadTrainingId = {% if initial_model_load_training_id %}{{ initial_model_load_training_id }}{% else %}null{% endif %};
+    const initialModelLoadPending = {% if initial_model_load_pending %}true{% else %}false{% endif %};
+    const initialModelAlreadyLoading = {% if model_loading %}true{% else %}false{% endif %};
+
     // プロジェクト選択時の表示更新
     if (projectSelect) {
       projectSelect.addEventListener('change', function() {
@@ -381,7 +384,7 @@
     }
     
     // モデルをロードする関数
-    function loadModel(trainingId) {
+    function loadModel(trainingId, options = {}) {
       fetch('/checker/api/load_model/', {
         method: 'POST',
         headers: {
@@ -397,7 +400,7 @@
         if (data.success) {
           console.log('モデルロード開始:', data.message);
           // ロード状況を定期的にチェック
-          checkModelLoadingStatus();
+          checkModelLoadingStatus(options);
         } else {
           const loadingModal = bootstrap.Modal.getInstance(document.getElementById('loadingModal'));
           loadingModal.hide();
@@ -413,7 +416,8 @@
     }
     
     // モデルロード状況をチェックする関数
-    function checkModelLoadingStatus() {
+    function checkModelLoadingStatus(options = {}) {
+      const reloadOnComplete = options.reloadOnComplete !== false;
       const checkInterval = setInterval(() => {
         fetch('/checker/api/check_model_status/')
         .then(response => response.json())
@@ -431,11 +435,13 @@
               <p class="text-muted">${data.message}</p>
             `;
             
-            // 1秒後にモーダルを閉じてページをリロード
+            // 1秒後にモーダルを閉じる。モデル切替時は表示情報更新のためリロードする。
             setTimeout(() => {
               const loadingModal = bootstrap.Modal.getInstance(document.getElementById('loadingModal'));
               loadingModal.hide();
-              location.reload();
+              if (reloadOnComplete) {
+                location.reload();
+              }
             }, 1500);
             
           } else if (data.status === 'loading') {
@@ -469,7 +475,24 @@
         });
       }, 1000); // 1秒ごとにチェック
     }
-    
+
+    function showInitialModelLoadingIfNeeded() {
+      if (!initialModelLoadPending || !initialModelLoadTrainingId) {
+        return;
+      }
+
+      const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+      loadingModal.show();
+
+      if (initialModelAlreadyLoading) {
+        checkModelLoadingStatus();
+      } else {
+        loadModel(initialModelLoadTrainingId);
+      }
+    }
+
+    showInitialModelLoadingIfNeeded();
+
     // 判定結果の色分け（正常/異常）
     const detectedResult = document.getElementById('detectedResult');
     if (detectedResult) {
