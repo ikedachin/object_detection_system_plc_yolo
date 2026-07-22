@@ -1,7 +1,7 @@
 # 🚧 **under construction** 👷‍♀️
 # YOLOシステム
-ultralytics社のYOLOを**誰でも、簡単に**使えることを目的としたwebアプリです
-YOLOに関してはultralytics社のライセンスに準じます。
+Ultralytics社のYOLOを**誰でも、簡単に**使えることを目的としたWebアプリです。
+本プロジェクトは、Ultralyticsを含む一体のアプリケーションとしてAGPL-3.0ライセンスの下で提供されます。
 
 
 
@@ -377,5 +377,11 @@ http://127.0.0.1:8010/
       http://localhost:8000
       ```
 ### License
-MITライセンスとして公開します。
-ただし、本プログラム内で利用しているUltralytics YOLOはAGPLv3ライセンスです。YOLOの使用に関しては、Ultralytics社のライセンス条件に従ってください。
+
+本プロジェクトは、[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）の下で提供されます。
+
+本プロジェクトは、AGPL-3.0で提供されるUltralyticsソフトウェアを利用しています。非AGPL条件での利用が必要な場合は、Ultralytics Enterprise Licenseを含め、必要なライセンスを各権利者から取得してください。
+
+同梱しているBootstrap、Bootstrap Icons、Cropper.jsなどの第三者コンポーネントには、それぞれのライセンスが引き続き適用されます。詳細は[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)を参照してください。これらの第三者コンポーネントに付されたMIT表記は、本プロジェクト全体をMITライセンスで提供することを意味しません。
+
+ソースコードは、本リポジトリ（https://github.com/ikedachin/object_detection_system_plc_yolo）から入手できます。
